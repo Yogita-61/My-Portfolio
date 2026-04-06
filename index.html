@@ -1,11 +1,424 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yogita R | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(139,92,246,0.2);
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 1.3rem; font-weight: 700; color: #a78bfa; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .nav-links a:hover { color: #a78bfa; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background: radial-gradient(ellipse at top, #1e1b4b 0%, #0a0a0f 60%);
+      padding: 6rem 2rem 2rem;
+    }
+    .hero-content { max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(139,92,246,0.15);
+      border: 1px solid rgba(139,92,246,0.4);
+      color: #a78bfa; padding: 0.4rem 1rem;
+      border-radius: 50px; font-size: 0.85rem; margin-bottom: 1.5rem;
+    }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; margin-bottom: 1rem; }
+    .hero h1 span { color: #a78bfa; }
+    .hero p { font-size: 1.1rem; color: #94a3b8; margin-bottom: 2rem; }
+    .hero-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 0.7rem 1.6rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      transition: all 0.3s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: #7c3aed; color: #fff; }
+    .btn-primary:hover { background: #6d28d9; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(139,92,246,0.5); color: #a78bfa; background: transparent; }
+    .btn-outline:hover { background: rgba(139,92,246,0.1); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.8rem; font-weight: 700; margin-bottom: 2.5rem;
+      color: #f1f5f9;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, rgba(139,92,246,0.5), transparent);
+    }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .about-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .about-card h3 { color: #a78bfa; margin-bottom: 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    .about-card p { color: #94a3b8; font-size: 0.95rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .contact-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .contact-links a:hover { color: #a78bfa; }
+
+    /* EDUCATION */
+    .edu-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-left: 3px solid #7c3aed;
+      border-radius: 8px; padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .edu-item h3 { font-size: 1rem; font-weight: 600; color: #f1f5f9; }
+    .edu-item p { color: #94a3b8; font-size: 0.9rem; }
+    .edu-badge {
+      background: rgba(139,92,246,0.15); color: #a78bfa;
+      padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .skill-card h3 { color: #a78bfa; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.25);
+      color: #c4b5fd; padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.8rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .project-card:hover { border-color: rgba(139,92,246,0.5); transform: translateY(-4px); }
+    .project-year { color: #7c3aed; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .project-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; color: #f1f5f9; }
+    .project-card ul { color: #94a3b8; font-size: 0.88rem; padding-left: 1.2rem; margin-bottom: 1rem; }
+    .project-card ul li { margin-bottom: 0.4rem; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-tag {
+      background: rgba(124,58,237,0.15); color: #a78bfa;
+      padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem;
+    }
+
+    /* INTERNSHIP */
+    .intern-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-left: 3px solid #7c3aed;
+      border-radius: 8px; padding: 1.5rem;
+    }
+    .intern-card h3 { font-size: 1.1rem; font-weight: 600; color: #f1f5f9; margin-bottom: 0.3rem; }
+    .intern-card .company { color: #a78bfa; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .intern-card p { color: #94a3b8; font-size: 0.9rem; }
+
+    /* ACHIEVEMENTS & CERTS */
+    .list-cards { display: flex; flex-direction: column; gap: 0.75rem; }
+    .list-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 8px; padding: 1rem 1.5rem;
+      display: flex; align-items: flex-start; gap: 0.75rem;
+    }
+    .list-item .dot { color: #7c3aed; font-size: 1.2rem; margin-top: 0.1rem; }
+    .list-item p { color: #94a3b8; font-size: 0.9rem; }
+    .list-item strong { color: #f1f5f9; }
+
+    /* CODING PROFILES */
+    .profiles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .profile-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 12px; padding: 1.5rem; text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .profile-card:hover { border-color: rgba(139,92,246,0.5); transform: translateY(-4px); }
+    .profile-card h3 { font-size: 1rem; font-weight: 600; color: #f1f5f9; margin-bottom: 0.4rem; }
+    .profile-card p { color: #a78bfa; font-size: 0.9rem; font-weight: 600; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid rgba(139,92,246,0.15);
+      color: #475569; font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello Yogi</h1>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Yogita R</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">B.E. CSE (AIML) · 2024–2028</div>
+      <h1>Hi, I'm <span>Yogita R</span></h1>
+      <p>Full-Stack Developer & AI/ML Enthusiast passionate about building intelligent, impactful applications.</p>
+      <div class="hero-links">
+        <a href="mailto:yogita.r2024aiml@sece.ac.in" class="btn btn-primary">Contact Me</a>
+        <a href="https://github.com/Yogita-61" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="https://www.linkedin.com/in/yogita-r" target="_blank" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Who I Am</h3>
+        <p>A passionate CSE (AIML) student at Sri Eshwar College of Engineering with hands-on experience in full-stack development, machine learning, and competitive programming. I love solving real-world problems through code.</p>
+      </div>
+      <div class="about-card">
+        <h3>Contact</h3>
+        <div class="contact-links">
+          <a href="tel:+918778747561">📞 +91 8778747561</a>
+          <a href="mailto:yogita.r2024aiml@sece.ac.in">✉️ yogita.r2024aiml@sece.ac.in</a>
+          <a href="https://github.com/Yogita-61" target="_blank">🐙 GitHub: Yogita-61</a>
+          <a href="https://www.linkedin.com/in/yogita-r" target="_blank">💼 LinkedIn: Yogita R</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="edu-item">
+      <div>
+        <h3>B.E. CSE (AIML)</h3>
+        <p>Sri Eshwar College of Engineering · 2024–2028</p>
+      </div>
+      <span class="edu-badge">8.48 CGPA</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>HSC</h3>
+        <p>GHSS Arasur · 2022–2024</p>
+      </div>
+      <span class="edu-badge">90.2%</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <h3>SSLC</h3>
+        <p>GHSS Arasur · 2021–2022</p>
+      </div>
+      <span class="edu-badge">92%</span>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Programming</h3>
+        <div class="skill-tags">
+          <span class="tag">C++</span><span class="tag">Python</span>
+          <span class="tag">Java</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Web Technologies</h3>
+        <div class="skill-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+          <span class="tag">JavaScript</span><span class="tag">React.js</span>
+          <span class="tag">Node.js</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Core Concepts</h3>
+        <div class="skill-tags">
+          <span class="tag">DSA</span><span class="tag">OOP</span>
+          <span class="tag">DBMS</span><span class="tag">OS</span>
+          <span class="tag">Machine Learning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Git</span><span class="tag">GitHub</span>
+          <span class="tag">VS Code</span><span class="tag">Postman</span>
+          <span class="tag">Figma</span><span class="tag">PowerBI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP -->
+  <section id="internship">
+    <h2 class="section-title">Internship</h2>
+    <div class="intern-card">
+      <h3>MERN Stack Developer Intern</h3>
+      <p class="company">Better Tomorrow</p>
+      <p>Developed full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Built REST APIs, integrated frontend with backend, and worked with Git for version control.</p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-year">2026</div>
+        <h3>CropIQ</h3>
+        <ul>
+          <li>AI-based crop yield recommendation system using soil and weather datasets.</li>
+          <li>Data preprocessing, model training, and evaluation for data-driven farming.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Machine Learning</span>
+          <span class="tech-tag">SQL</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-year">2025</div>
+        <h3>StreakFit</h3>
+        <ul>
+          <li>Streak-based fitness and habit tracking app to improve user consistency.</li>
+          <li>Workout logging, progress tracking, and structured backend logic.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-year">2024</div>
+        <h3>Sirius – Sign Language Translator</h3>
+        <ul>
+          <li>Real-time gesture recognition system converting hand signs into text.</li>
+          <li>ML-based classification for improved accuracy and communication support.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">Machine Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODING PROFILES -->
+  <section id="coding">
+    <h2 class="section-title">Coding Profiles</h2>
+    <div class="profiles-grid">
+      <div class="profile-card">
+        <h3>SkillRack</h3>
+        <p>1000+ Problems Solved</p>
+      </div>
+      <div class="profile-card">
+        <h3>LeetCode</h3>
+        <p>200+ Problems Solved</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <h2 class="section-title">Achievements</h2>
+    <div class="list-cards">
+      <div class="list-item">
+        <span class="dot">🏆</span>
+        <p><strong>Finalist – Selfie Hackathon</strong> · Top among 300+ teams, Sri Eshwar College of Engineering</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">🥇</span>
+        <p><strong>Top 6 among 1500 students</strong> · Code Carnival (DBMS), Sri Eshwar College of Engineering</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">🎖️</span>
+        <p><strong>Elite + Gold</strong> · Programming in Java, NPTEL (90%)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="list-cards">
+      <div class="list-item">
+        <span class="dot">📜</span>
+        <p><strong>Programming in Java (90%)</strong> · NPTEL, 2025</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">📜</span>
+        <p><strong>The Ultimate MySQL Crash Course</strong> · Udemy, 2025</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">📜</span>
+        <p><strong>Mastering DSA in C and C++</strong> · Udemy, 2025</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">📜</span>
+        <p><strong>C++ Training</strong> · IIT Bombay, 2024</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">📜</span>
+        <p><strong>C Training</strong> · IIT Bombay, 2024</p>
+      </div>
+      <div class="list-item">
+        <span class="dot">📜</span>
+        <p><strong>C for Beginners</strong> · Great Learning, 2024</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Yogita R · Built with ❤️</p>
+  </footer>
+
 </body>
 </html>
